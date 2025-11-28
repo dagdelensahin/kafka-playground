@@ -1,2 +1,2 @@
 # kafka-playground
-spring kafka samples
+spring kafka samples using java, spring
