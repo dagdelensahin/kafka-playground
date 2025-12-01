@@ -26,9 +26,9 @@ public class MessageController {
         return ResponseEntity.ok("Message sent");
     }
 
-    @PostMapping("/send-message-multiple/{count}")
-    public ResponseEntity<Object> publishAll(@RequestBody MessageRequest request, @PathVariable Integer count) {
-        messageService.publishMultiple(request, count);
+    @PostMapping("/send-message-multiple/{topicName}/{count}")
+    public ResponseEntity<Object> publishAll(@RequestBody MessageRequest request, @PathVariable Integer count, @PathVariable String topicName) {
+        messageService.publishMultiple(request, topicName, count);
 
         return ResponseEntity.ok("Message sent");
     }

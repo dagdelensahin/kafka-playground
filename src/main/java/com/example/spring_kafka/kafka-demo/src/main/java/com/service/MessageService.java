@@ -24,4 +24,10 @@ public class MessageService {
             kafkaTemplate.send("test-topic", message.getMessage() + " - " + (i + 1));
         }
     }
+
+    public void publishMultiple(MessageRequest message, String topicName, int count) {
+        for (int i = 0; i < count; i++) {
+            kafkaTemplate.send(topicName, message.getMessage() + " - " + (i + 1));
+        }
+   }
 }
